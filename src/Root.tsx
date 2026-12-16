@@ -1,56 +1,108 @@
-import { Composition, Folder } from "remotion";
-import { HelloWorld } from "./HelloWorld";
-import { Logo } from "./HelloWorld/Logo";
-import { Title } from "./HelloWorld/Title";
+import {
+  AbsoluteFill,
+  Audio,
+  Composition,
+  Sequence,
+  Still,
+  staticFile,
+} from "remotion";
+import {
+  BannerSet1,
+  BannerSet2,
+  BannerSet3,
+  IconSet1,
+  IconSet2,
+  IconSet3,
+} from "./branding/BeforeTheFirstBite";
+import { Scene1Palayok } from "./adobo/Scene1Palayok";
+import {
+  TrueOriginOfAdobo,
+  ADOBO_VIDEO_CONFIG,
+} from "./adobo/TrueOriginOfAdobo";
 
-// Each <Composition> is an entry in the sidebar!
+const AdoboShort: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      <Audio src={staticFile("adobo_voiceover.mp3")} />
+      <Sequence durationInFrames={90}>
+        <Scene1Palayok />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+
+const AdoboTestShort: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      <Audio src={staticFile("adobo_voiceover.mp3")} />
+      <TrueOriginOfAdobo enableAudio={false} showCaptions={true} />
+    </AbsoluteFill>
+  );
+};
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Folder name="Elements">
-        <Composition
-          id="Logo"
-          component={Logo}
-          durationInFrames={150}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{
-            logoColor1: "#91EAE4",
-            logoColor2: "#86A8E7",
-          }}
-        />
-        <Composition
-          id="Title"
-          component={Title}
-          durationInFrames={115}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{
-            titleText: "Welcome to Remotion",
-            titleColor: "#000000",
-          }}
-        />
-      </Folder>
       <Composition
-        // You can take the "id" to render a video:
-        // bunx remotion render HelloWorld
-        id="HelloWorld"
-        component={HelloWorld}
-        durationInFrames={150}
+        id="adobo"
+        component={AdoboShort}
+        durationInFrames={1500}
         fps={30}
-        width={1920}
-        height={1080}
-        // You can override these props for each render:
-        // https://www.remotion.dev/docs/parametrized-rendering
-        defaultProps={{
-          titleText: "Welcome to Remotion",
-          titleColor: "#000000",
-        }}
+        width={1080}
+        height={1920}
       />
-
+      <Composition
+        id="adobo-test"
+        component={AdoboTestShort}
+        durationInFrames={ADOBO_VIDEO_CONFIG.durationInFrames}
+        fps={ADOBO_VIDEO_CONFIG.fps}
+        width={ADOBO_VIDEO_CONFIG.width}
+        height={ADOBO_VIDEO_CONFIG.height}
+      />
+      <Still
+        id="btfb-banner-1"
+        component={BannerSet1}
+        width={2560}
+        height={1440}
+        defaultProps={{ showGuides: false }}
+      />
+      <Still
+        id="btfb-icon-1"
+        component={IconSet1}
+        width={800}
+        height={800}
+        defaultProps={{ showGuides: false }}
+      />
+      <Still
+        id="btfb-banner-2"
+        component={BannerSet2}
+        width={2560}
+        height={1440}
+        defaultProps={{ showGuides: false }}
+      />
+      <Still
+        id="btfb-icon-2"
+        component={IconSet2}
+        width={800}
+        height={800}
+        defaultProps={{ showGuides: false }}
+      />
+      <Still
+        id="btfb-banner-3"
+        component={BannerSet3}
+        width={2560}
+        height={1440}
+        defaultProps={{ showGuides: false }}
+      />
+      <Still
+        id="btfb-icon-3"
+        component={IconSet3}
+        width={800}
+        height={800}
+        defaultProps={{ showGuides: false }}
+      />
     </>
   );
+
+  
 };
