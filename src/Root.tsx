@@ -2,6 +2,7 @@ import {
   AbsoluteFill,
   Audio,
   Composition,
+  Folder,
   Sequence,
   Still,
   staticFile,
@@ -19,6 +20,7 @@ import {
   TrueOriginOfAdobo,
   ADOBO_VIDEO_CONFIG,
 } from "./adobo/TrueOriginOfAdobo";
+import { TrueOriginOfPho, PHO_VIDEO_CONFIG } from "./pho/TrueOriginOfPho";
 
 const AdoboShort: React.FC = () => {
   return (
@@ -43,66 +45,85 @@ const AdoboTestShort: React.FC = () => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="adobo"
-        component={AdoboShort}
-        durationInFrames={1500}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="adobo-test"
-        component={AdoboTestShort}
-        durationInFrames={ADOBO_VIDEO_CONFIG.durationInFrames}
-        fps={ADOBO_VIDEO_CONFIG.fps}
-        width={ADOBO_VIDEO_CONFIG.width}
-        height={ADOBO_VIDEO_CONFIG.height}
-      />
-      <Still
-        id="btfb-banner-1"
-        component={BannerSet1}
-        width={2560}
-        height={1440}
-        defaultProps={{ showGuides: false }}
-      />
-      <Still
-        id="btfb-icon-1"
-        component={IconSet1}
-        width={800}
-        height={800}
-        defaultProps={{ showGuides: false }}
-      />
-      <Still
-        id="btfb-banner-2"
-        component={BannerSet2}
-        width={2560}
-        height={1440}
-        defaultProps={{ showGuides: false }}
-      />
-      <Still
-        id="btfb-icon-2"
-        component={IconSet2}
-        width={800}
-        height={800}
-        defaultProps={{ showGuides: false }}
-      />
-      <Still
-        id="btfb-banner-3"
-        component={BannerSet3}
-        width={2560}
-        height={1440}
-        defaultProps={{ showGuides: false }}
-      />
-      <Still
-        id="btfb-icon-3"
-        component={IconSet3}
-        width={800}
-        height={800}
-        defaultProps={{ showGuides: false }}
-      />
+      <Folder name="Pho">
+        <Composition
+          id="pho"
+          component={TrueOriginOfPho}
+          durationInFrames={PHO_VIDEO_CONFIG.durationInFrames}
+          fps={PHO_VIDEO_CONFIG.fps}
+          width={PHO_VIDEO_CONFIG.width}
+          height={PHO_VIDEO_CONFIG.height}
+          defaultProps={{
+            enableVoiceover: true,
+            enableSfx: true,
+            showCaptions: true,
+          }}
+        />
+      </Folder>
+
+      <Folder name="Adobo">
+        <Composition
+          id="adobo"
+          component={AdoboShort}
+          durationInFrames={1500}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="adobo-test"
+          component={AdoboTestShort}
+          durationInFrames={ADOBO_VIDEO_CONFIG.durationInFrames}
+          fps={ADOBO_VIDEO_CONFIG.fps}
+          width={ADOBO_VIDEO_CONFIG.width}
+          height={ADOBO_VIDEO_CONFIG.height}
+        />
+      </Folder>
+
+      <Folder name="Branding">
+        <Still
+          id="btfb-banner-1"
+          component={BannerSet1}
+          width={2560}
+          height={1440}
+          defaultProps={{ showGuides: false }}
+        />
+        <Still
+          id="btfb-icon-1"
+          component={IconSet1}
+          width={800}
+          height={800}
+          defaultProps={{ showGuides: false }}
+        />
+        <Still
+          id="btfb-banner-2"
+          component={BannerSet2}
+          width={2560}
+          height={1440}
+          defaultProps={{ showGuides: false }}
+        />
+        <Still
+          id="btfb-icon-2"
+          component={IconSet2}
+          width={800}
+          height={800}
+          defaultProps={{ showGuides: false }}
+        />
+        <Still
+          id="btfb-banner-3"
+          component={BannerSet3}
+          width={2560}
+          height={1440}
+          defaultProps={{ showGuides: false }}
+        />
+        <Still
+          id="btfb-icon-3"
+          component={IconSet3}
+          width={800}
+          height={800}
+          defaultProps={{ showGuides: false }}
+        />
+      </Folder>
     </>
   );
-
-  
 };
