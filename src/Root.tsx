@@ -21,6 +21,10 @@ import {
   ADOBO_VIDEO_CONFIG,
 } from "./adobo/TrueOriginOfAdobo";
 import { TrueOriginOfPho, PHO_VIDEO_CONFIG } from "./pho/TrueOriginOfPho";
+import {
+  TrueOriginOfPhilly,
+  PHILLY_VIDEO_CONFIG,
+} from "./philly/TrueOriginOfPhilly";
 
 const AdoboShort: React.FC = () => {
   return (
@@ -45,6 +49,22 @@ const AdoboTestShort: React.FC = () => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Philly">
+        <Composition
+          id="philly"
+          component={TrueOriginOfPhilly}
+          durationInFrames={PHILLY_VIDEO_CONFIG.durationInFrames}
+          fps={PHILLY_VIDEO_CONFIG.fps}
+          width={PHILLY_VIDEO_CONFIG.width}
+          height={PHILLY_VIDEO_CONFIG.height}
+          defaultProps={{
+            enableVoiceover: true,
+            enableSfx: true,
+            showCaptions: true,
+          }}
+        />
+      </Folder>
+
       <Folder name="Pho">
         <Composition
           id="pho"
