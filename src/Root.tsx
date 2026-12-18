@@ -25,6 +25,10 @@ import {
   TrueOriginOfPhilly,
   PHILLY_VIDEO_CONFIG,
 } from "./philly/TrueOriginOfPhilly";
+import {
+  TrueOriginOfPadThai,
+  PADTHAI_VIDEO_CONFIG,
+} from "./padthai/TrueOriginOfPadthai";
 
 const AdoboShort: React.FC = () => {
   return (
@@ -49,6 +53,22 @@ const AdoboTestShort: React.FC = () => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="PadThai">
+        <Composition
+          id="padthai"
+          component={TrueOriginOfPadThai}
+          durationInFrames={PADTHAI_VIDEO_CONFIG.durationInFrames}
+          fps={PADTHAI_VIDEO_CONFIG.fps}
+          width={PADTHAI_VIDEO_CONFIG.width}
+          height={PADTHAI_VIDEO_CONFIG.height}
+          defaultProps={{
+            enableVoiceover: true,
+            enableSfx: true,
+            showCaptions: true,
+          }}
+        />
+      </Folder>
+
       <Folder name="Philly">
         <Composition
           id="philly"
