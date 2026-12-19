@@ -29,6 +29,10 @@ import {
   TrueOriginOfPadThai,
   PADTHAI_VIDEO_CONFIG,
 } from "./padthai/TrueOriginOfPadthai";
+import {
+  TrueOriginOfSinigang,
+  SINIGANG_VIDEO_CONFIG,
+} from "./sinigang/TrueOriginOfSinigang";
 
 const AdoboShort: React.FC = () => {
   return (
@@ -53,6 +57,22 @@ const AdoboTestShort: React.FC = () => {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Sinigang">
+        <Composition
+          id="sinigang"
+          component={TrueOriginOfSinigang}
+          durationInFrames={SINIGANG_VIDEO_CONFIG.durationInFrames}
+          fps={SINIGANG_VIDEO_CONFIG.fps}
+          width={SINIGANG_VIDEO_CONFIG.width}
+          height={SINIGANG_VIDEO_CONFIG.height}
+          defaultProps={{
+            enableVoiceover: true,
+            enableSfx: true,
+            showCaptions: true,
+          }}
+        />
+      </Folder>
+
       <Folder name="PadThai">
         <Composition
           id="padthai"
